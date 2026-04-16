@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nàpols 🇮🇹">
+<meta name="theme-color" content="#1A1208">
+<title>Nàpols · Abril 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F0B06;
+    --surface: #1C1610;
+    --surface2: #261E14;
+    --cream: #F2EBD9;
+    --cream2: #D4C9B0;
+    --terracotta: #C4572A;
+    --terracotta2: #E06030;
+    --gold: #C8991A;
+    --gold2: #E8B830;
+    --green: #4A7A4A;
+    --muted: #7A6A55;
+    --border: rgba(200,153,26,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    overflow: hidden;
+  }
+
+  /* ── LAYOUT ── */
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(180deg, rgba(15,11,6,0.98) 0%, rgba(15,11,6,0.85) 100%);
+    backdrop-filter: blur(12px);
+    padding: 52px 20px 0;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .header-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+
+  .header-badge {
+    background: var(--terracotta);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex-shrink: 0;
+    padding: 12px 18px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .tab:hover { color: var(--cream2); }
+
+  /* ── CONTENT ── */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .content::-webkit-scrollbar { display: none; }
+
+  .page { display: none; animation: fadeUp 0.3s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6) sepia(20%);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15,11,6,0.95) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+  }
+
+  .hero-day {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── EVENT CARDS ── */
+  .event {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .event:last-child { margin-bottom: 0; }
+
+  .event-time {
+    flex-shrink: 0;
+    width: 46px;
+    text-align: right;
+    padding-top: 2px;
+  }
+
+  .event-time span {
+    font-size: 11px;
+    color: var(--terracotta);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .event-line {
+    flex-shrink: 0;
+    width: 1px;
+    background: var(--border);
+    position: relative;
+    margin: 0 4px;
+  }
+
+  .event-line::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    border: 1px solid var(--bg);
+  }
+
+  .event-body { flex: 1; padding-bottom: 4px; }
+
+  .event-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .event-desc {
+    font-size: 12.5px;
+    color: var(--cream2);
+    line-height: 1.55;
+    margin-bottom: 6px;
+  }
+
+  /* ── PLACE CARDS ── */
+  .place-card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .place-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--terracotta);
+    border-radius: 3px 0 0 3px;
+  }
+
+  .place-card.food::before { background: var(--terracotta); }
+  .place-card.tip::before { background: var(--gold); }
+  .place-card.transport::before { background: var(--green); }
+  .place-card.free::before { background: var(--green); }
+
+  .place-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+
+  .place-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .place-price {
+    font-size: 11px;
+    color: var(--terracotta2);
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .place-desc {
+    font-size: 12.5px;
+    color: var(--cream2);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .maps-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface2);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 6px 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .maps-btn:active {
+    background: var(--gold);
+    color: var(--bg);
+    transform: scale(0.97);
+  }
+
+  .maps-btn svg {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+  }
+
+  /* ── TICKET CARDS ── */
+  .ticket {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ticket::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .ticket::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .ticket-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  .ticket-time {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gold);
+    text-align: right;
+  }
+
+  .ticket-date {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .ticket-divider {
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--border) 0, var(--border) 6px, transparent 6px, transparent 12px);
+    margin: 10px 0;
+  }
+
+  .ticket-codes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ticket-code {
+    font-size: 10px;
+    font-family: monospace;
+    background: var(--surface2);
+    color: var(--cream2);
+    padding: 4px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  .ticket-badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  .ticket-badge.confirmed { background: rgba(74,122,74,0.2); color: #7ABF7A; border: 1px solid rgba(74,122,74,0.3); }
+  .ticket-badge.free { background: rgba(74,122,74,0.2); color: #7ABF7A; border: 1px solid rgba(74,122,74,0.3); }
+  .ticket-badge.paid { background: rgba(196,87,42,0.2); color: var(--terracotta2); border: 1px solid rgba(196,87,42,0.3); }
+
+  /* ── BUDGET ── */
+  .budget-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .budget-row:last-child { border-bottom: none; }
+
+  .budget-row.total {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold);
+    border-top: 1px solid var(--gold);
+    margin-top: 4px;
+    padding-top: 12px;
+    border-bottom: none;
+  }
+
+  .budget-amount { font-weight: 500; color: var(--cream); }
+  .budget-amount.paid { color: var(--muted); text-decoration: line-through; font-size: 11px; }
+
+  /* ── STREET FOOD ── */
+  .food-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .food-item {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .food-emoji { font-size: 24px; margin-bottom: 6px; display: block; }
+  .food-name { font-size: 12px; font-weight: 500; color: var(--cream); margin-bottom: 3px; }
+  .food-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .food-price { font-size: 11px; color: var(--terracotta2); margin-top: 5px; font-weight: 500; }
+
+  /* ── TIPS BOX ── */
+  .tip-box {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 14px;
+    border-left: 3px solid var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .tip-box-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 5px;
+  }
+
+  .tip-box p {
+    font-size: 12.5px;
+    color: var(--cream2);
+    line-height: 1.5;
+  }
+
+  /* ── INFO LIST ── */
+  .info-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .info-item:last-child { border-bottom: none; }
+
+  .info-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .info-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 2px;
+  }
+
+  .info-value {
+    font-size: 13.5px;
+    color: var(--cream);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .info-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── BOTTOM PADDING ── */
+  .bottom-pad { height: 32px; }
+
+  /* ── SCROLL TOP INDICATOR ── */
+  .scroll-hint {
+    text-align: center;
+    padding: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="header-title">Nàpols 🇮🇹</div>
+        <div class="header-subtitle">Oriol & Sofia · Abril 2026</div>
+      </div>
+      <div class="header-badge">25–27 abr</div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="showPage('overview')">Resum</div>
+      <div class="tab" onclick="showPage('day1')">Dia 1 · Ds 25</div>
+      <div class="tab" onclick="showPage('day2')">Dia 2 · Dg 26</div>
+      <div class="tab" onclick="showPage('day3')">Dia 3 · Dl 27</div>
+      <div class="tab" onclick="showPage('food')">Menjar</div>
+      <div class="tab" onclick="showPage('tickets')">Entrades</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ══ PAGE: OVERVIEW ══ -->
+    <div class="page active" id="page-overview">
+
+      <div class="hero">
+        <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?w=800&auto=format&fit=crop" alt="Nàpols">
+        <div class="hero-overlay">
+          <div class="hero-day">Viatge de parella</div>
+          <div class="hero-title">Napoli,<br>sempre Napoli</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Vol i allotjament</div>
+
+        <div class="info-item">
+          <div class="info-icon">✈️</div>
+          <div>
+            <div class="info-label">Vol d'anada</div>
+            <div class="info-value">VY6500 · BCN → NAP</div>
+            <div class="info-sub">Dissabte 25 abril · 07:20h → 09:20h · Codi UGF6FV</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">✈️</div>
+          <div>
+            <div class="info-label">Vol de tornada</div>
+            <div class="info-value">VY6503 · NAP → BCN</div>
+            <div class="info-sub">Dilluns 27 abril · 21:55h → 00:05h (+1)</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🏠</div>
+          <div>
+            <div class="info-label">Allotjament · Amfitrió Stefano</div>
+            <div class="info-value">Piazzetta Luigi Settembrini, 32</div>
+            <div class="info-sub">Check-in ds. 13:00h · Check-out dl. 10:00h</div>
+            <br>
+            <a class="maps-btn" href="https://maps.google.com/?q=Piazzetta+Luigi+Settembrini+32,+Napoli" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Obrir Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🚌</div>
+          <div>
+            <div class="info-label">Aeroport → Centre</div>
+            <div class="info-value">Alibus ANM · 5€/persona</div>
+            <div class="info-sub">Capodichino → Via Medina · ~20 minuts</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Entrades reservades</div>
+
+        <div class="info-item">
+          <div class="info-icon">🏛️</div>
+          <div>
+            <div class="info-label">Pompeia · Diumenge 26 abril</div>
+            <div class="info-value">Pompei Express · 09:00h</div>
+            <div class="info-sub">20€/persona · Oriol + Sofia</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🏛️</div>
+          <div>
+            <div class="info-label">Herculà · Diumenge 26 abril</div>
+            <div class="info-value">Parco Archeologico · 13:30h</div>
+            <div class="info-sub">Gratuït · 2 entrades</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">⛪</div>
+          <div>
+            <div class="info-label">Cappella Sansevero · Dilluns 27 abril</div>
+            <div class="info-value">Entrada ordinària · 13:30h</div>
+            <div class="info-sub">12€/persona · Via F. de Sanctis, 19</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Informació pràctica</div>
+
+        <div class="info-item">
+          <div class="info-icon">🚂</div>
+          <div>
+            <div class="info-label">Circumvesuviana</div>
+            <div class="info-value">Napoli Garibaldi → Pompei Scavi</div>
+            <div class="info-sub">~35 min · 2,80€ · cada 30 min</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🌤️</div>
+          <div>
+            <div class="info-label">Meteo abril Nàpols</div>
+            <div class="info-value">~18–22°C · sol amb núvols</div>
+            <div class="info-sub">Porta jaqueta lleugera i potser un impermeable</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">👟</div>
+          <div>
+            <div class="info-label">Calçat</div>
+            <div class="info-value">Còmode i tancat obligatori</div>
+            <div class="info-sub">Els jaciments arqueològics i el centro storico requereixen molt caminar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-pad"></div>
+    </div>
+
+    <!-- ══ PAGE: DIA 1 ══ -->
+    <div class="page" id="page-day1">
+
+      <div class="hero">
+        <img src="https://images.unsplash.com/photo-1555993539-1732b0258235?w=800&auto=format&fit=crop" alt="Nàpols carrer">
+        <div class="hero-overlay">
+          <div class="hero-day">Dissabte 25 d'abril</div>
+          <div class="hero-title">Primera impressió<br>Spaccanapoli · Sanità</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Programa del dia</div>
+
+        <div class="event">
+          <div class="event-time"><span>09:20</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Aterreu a Capodichino</div>
+            <div class="event-desc">Agafeu l'Alibus ANM (5€/persona) fins a Via Medina. Escriviu a Stefano per deixar les maletes — el check-in no és fins a les 13h.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>10:00</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Spaccanapoli i Via dei Tribunali</div>
+            <div class="event-desc">Camineu sense ruta. Sfogliatella calenta a Attanasio, pizza fritta a Zia Esterina. Esglésies obertes, llibreries de vell, vida al carrer.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>13:00</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Check-in a l'allotjament</div>
+            <div class="event-desc">Piazzetta Luigi Settembrini, 32. Rione Sanità. Deixeu les coses i respireu.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>13:30</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Dinar als Quartieri Spagnoli</div>
+            <div class="event-desc">Da Nennella o Donna Teresa. Pasta al ragù, menú del dia, paper d'estrassa.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>15:00</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Rione Sanità · Passejada</div>
+            <div class="event-desc">Piazza Sanità, Basilica di Santa Maria, Pont de la Sanità. Opcional: Catacombe di San Gaudioso (8€/persona).</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>20:00</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Sopar · Da Michele</div>
+            <div class="event-desc">La pizza més pura de Nàpols. Margherita o Marinara. Aneu a les 19:45h per evitar cua.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">On anar</div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">Pasticceria Attanasio</div>
+            <div class="place-price">~2€</div>
+          </div>
+          <div class="place-desc">Vico Ferrovia, 1–4. Sfogliatella riccia calenta. Perfecta per esmorzar just en arribar.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Pasticceria+Attanasio,+Vico+Ferrovia+1,+Napoli" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">Pizza Fritta · Zia Esterina</div>
+            <div class="place-price">3–4€</div>
+          </div>
+          <div class="place-desc">Via dei Tribunali, 35. Massa farcida de ricotta i cicoli, fregida al moment. Menjar dret al carrer.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Antica+Pizza+Fritta+da+Zia+Esterina+Sorbillo,+Via+dei+Tribunali+35,+Napoli" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">Trattoria da Nennella</div>
+            <div class="place-price">10–12€/p</div>
+          </div>
+          <div class="place-desc">Vico Lungo Teatro Nuovo, 103. Paper d'estrassa, menú del dia. Pasta al ragù o pasta e fagioli.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Trattoria+da+Nennella,+Vico+Lungo+Teatro+Nuovo+103,+Napoli" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+
+        <div class="place-card tip">
+          <div class="place-card-header">
+            <div class="place-name">Catacombe di San Gaudioso</div>
+            <div class="place-price">8€/p · opcional</div>
+          </div>
+          <div class="place-desc">Accés des de la Basilica di Santa Maria della Sanità. Catacumbes paleocristianes del segle V. Visita guiada, sorprenent.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Catacombe+di+San+Gaudioso,+Napoli" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">L'Antica Pizzeria da Michele</div>
+            <div class="place-price">5–7€/pizza</div>
+          </div>
+          <div class="place-desc">Via Cesare Sersale, 1. Dos plats: Margherita o Marinara. Res més. Porta oberts des de 1870. Aneu a les 19:45h.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=L'Antica+Pizzeria+da+Michele,+Via+Cesare+Sersale+1,+Napoli" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Pressupost dia 1</div>
+        <div class="budget-row"><span>Alibus aeroport–centre</span><span class="budget-amount">10€</span></div>
+        <div class="budget-row"><span>Esmorzar + street food</span><span class="budget-amount">~10€</span></div>
+        <div class="budget-row"><span>Dinar (2 pax)</span><span class="budget-amount">~20€</span></div>
+        <div class="budget-row"><span>Catacumbes (opcional)</span><span class="budget-amount">16€</span></div>
+        <div class="budget-row"><span>Sopar Da Michele</span><span class="budget-amount">~14€</span></div>
+        <div class="budget-row total"><span>Total estimat</span><span>~55€</span></div>
+      </div>
+
+      <div class="bottom-pad"></div>
+    </div>
+
+    <!-- ══ PAGE: DIA 2 ══ -->
+    <div class="page" id="page-day2">
+
+      <div class="hero">
+        <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&auto=format&fit=crop" alt="Pompeia">
+        <div class="hero-overlay">
+          <div class="hero-day">Diumenge 26 d'abril</div>
+          <div class="hero-title">Pompeia · Herculà<br>Els jaciments</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Ruta del dia · Circumvesuviana</div>
+        <div class="tip-box">
+          <div class="tip-box-label">🚂 Transport</div>
+          <p>Napoli Garibaldi → Pompei Scavi (~35 min, 2,80€) → Ercolano Scavi (+20 min, 1,50€) → Napoli (+20 min). Trens cada 30 minuts. Sortida de casa a les <strong>07:30h</strong>.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Programa del dia</div>
+
+        <div class="event">
+          <div class="event-time"><span>07:30</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Sortida cap a l'estació</div>
+            <div class="event-desc">Metro o 20 min a peu fins a Napoli Garibaldi. Circumvesuviana cap a Pompei Scavi.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>09:00</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">🏛️ Pompeia · Entrada Express</div>
+            <div class="event-desc">Accés directe sense cua. Porteu aigua i calçat còmode. Foro, Casa dei Vettii, Casa del Fauno, Anfiteatro. Fins a les 12:30h.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>12:45</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Trasllat → Ercolano Scavi</div>
+            <div class="event-desc">Circumvesuviana en direcció Nàpols fins a Ercolano Scavi. 20 min. Panino a l'estació si teniu gana.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>13:30</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">🏛️ Herculà · Entrada gratuïta</div>
+            <div class="event-desc">Preservació excepcional: fustes, teixits, colors originals. Molt diferent de Pompeia. Ritme lent fins a les 17h.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>17:30</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Tornada a Nàpols · Descans</div>
+            <div class="event-desc">Circumvesuviana de tornada (~20 min). Dutxa, descans. Les cames us ho agrairan.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>20:00</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Sopar al centro storico</div>
+            <div class="event-desc">Osteria La Chitarra o Pizzeria Starita. Pasta fatta in casa o pizza histórica.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">On anar</div>
+
+        <div class="place-card">
+          <div class="place-card-header">
+            <div class="place-name">Parco Archeologico di Pompei</div>
+            <div class="place-price">20€ · pagat</div>
+          </div>
+          <div class="place-desc">Entrada Pompei Express a les 09:00h. Accés directe. No intenteu veure-ho tot — és immens.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Parco+Archeologico+di+Pompei" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+
+        <div class="place-card free">
+          <div class="place-card-header">
+            <div class="place-name">Parco Archeologico di Ercolano</div>
+            <div class="place-price">Gratuït ✓</div>
+          </div>
+          <div class="place-desc">Entrada a les 13:30h. Des de l'estació Ercolano Scavi: 10 min a peu, costerament avall.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Parco+Archeologico+di+Ercolano" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">Osteria La Chitarra</div>
+            <div class="place-price">12–15€/p</div>
+          </div>
+          <div class="place-desc">Rampe San Giovanni Maggiore, 1b. Pasta fatta in casa, ragù napoletano. Molt local. Aneu aviat o reserveu.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Osteria+La+Chitarra,+Rampe+San+Giovanni+Maggiore,+Napoli" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">Pizzeria Starita a Materdei</div>
+            <div class="place-price">5–8€/pizza</div>
+          </div>
+          <div class="place-desc">Via Materdei, 27–28. Pizza histórica, a 10 min de l'allotjament. On va rodar Sophia Loren.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Pizzeria+Starita+a+Materdei,+Via+Materdei+27,+Napoli" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Pressupost dia 2</div>
+        <div class="budget-row"><span>Circumvesuviana (tot el dia)</span><span class="budget-amount">~12€</span></div>
+        <div class="budget-row"><span class="paid">Pompeia (ja pagat)</span><span class="budget-amount paid">40€</span></div>
+        <div class="budget-row"><span>Herculà</span><span class="budget-amount">0€</span></div>
+        <div class="budget-row"><span>Dinar ràpid</span><span class="budget-amount">~8€</span></div>
+        <div class="budget-row"><span>Sopar (2 pax)</span><span class="budget-amount">~25€</span></div>
+        <div class="budget-row total"><span>Total estimat</span><span>~45€</span></div>
+      </div>
+
+      <div class="bottom-pad"></div>
+    </div>
+
+    <!-- ══ PAGE: DIA 3 ══ -->
+    <div class="page" id="page-day3">
+
+      <div class="hero">
+        <img src="https://images.unsplash.com/photo-1555993539-1732b0258235?w=800&auto=format&fit=crop&crop=bottom" alt="Lungomare">
+        <div class="hero-overlay">
+          <div class="hero-day">Dilluns 27 d'abril</div>
+          <div class="hero-title">Sansevero · Lungomare<br>Comiat</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Programa del dia</div>
+
+        <div class="event">
+          <div class="event-time"><span>10:00</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Check-out · Stefano</div>
+            <div class="event-desc">Pregunteu si podeu deixar les maletes fins al vespre. Molt habitual. Si no, consigna a Napoli Centrale (~6€/maleta).</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>10:00</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Quartieri Spagnoli · Pignasecca</div>
+            <div class="event-desc">Cafè i cornetto. Carrers en graella, altars a Maradona. Mercat della Pignasecca: olives, formatge, fruita.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>12:30</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Dinar · Da Michele o Sorbillo</div>
+            <div class="event-desc">Si no hi heu anat el Dia 1. Mengeu tranquils, teniu temps fins a les 13:30h.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>13:30</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">⛪ Cappella Sansevero</div>
+            <div class="event-desc">Via F. de Sanctis, 19. Entrada directa. El Cristo Velato de Sanmartino (1753). Mireu-lo de veritat. ~60 minuts.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>15:00</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">🌊 Lungomare · Castel dell'Ovo → Mergellina</div>
+            <div class="event-desc">3 km de passeig marítim amb el Vesuvi davant. Llum d'or cap a les 17:30h. Gelat a Chalet Ciro a les 18:30h.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>19:00</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">Últim sopar · Mergellina o centre</div>
+            <div class="event-desc">50 Kalò a Mergellina o repetiu el lloc que més us hagi agradat.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-time"><span>20:30</span></div>
+          <div class="event-line"></div>
+          <div class="event-body">
+            <div class="event-title">✈️ Alibus → Capodichino</div>
+            <div class="event-desc">Des de Piazza Municipio o Via Medina. 5€/persona, ~20 min. Vol VY6503 a les 21:55h.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">On anar</div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">Mercato della Pignasecca</div>
+            <div class="place-price">Gratuït</div>
+          </div>
+          <div class="place-desc">Via Pignasecca, Quartieri Spagnoli. Obert cada matí. Olives, formatge, peix, fruita. El mercat del barri.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Mercato+della+Pignasecca,+Napoli" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">Pizzeria Sorbillo</div>
+            <div class="place-price">5–8€/pizza</div>
+          </div>
+          <div class="place-desc">Via dei Tribunali, 32. Nom mític de la pizza napoletana. Alternativa a Da Michele per al dinar.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Pizzeria+Sorbillo,+Via+dei+Tribunali+32,+Napoli" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+
+        <div class="place-card">
+          <div class="place-card-header">
+            <div class="place-name">Cappella Sansevero</div>
+            <div class="place-price">12€ · pagat</div>
+          </div>
+          <div class="place-desc">Via Francesco de Sanctis, 19. Entrada directa sense cua a les 13:30h. Reserva expira 15 min tard.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Cappella+Sansevero,+Via+Francesco+de+Sanctis+19,+Napoli" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+
+        <div class="place-card free">
+          <div class="place-card-header">
+            <div class="place-name">Castel dell'Ovo</div>
+            <div class="place-price">Gratuït</div>
+          </div>
+          <div class="place-desc">Inici del Lungomare. El castell sobre l'aigua. Vista excepcional de la badia i el Vesuvi.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Castel+dell'Ovo,+Napoli" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">Chalet Ciro a Mergellina</div>
+            <div class="place-price">3–4€/p</div>
+          </div>
+          <div class="place-desc">Via Francesco Caracciolo. Granita de llimona amb brioix o gelat artesà. Final del Lungomare. El millor punt final del viatge.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Chalet+Ciro+Mergellina,+Napoli" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">50 Kalò</div>
+            <div class="place-price">7€+/pizza</div>
+          </div>
+          <div class="place-desc">Piazza Sannazaro, 201b · Mergellina. Una de les millors pizzes contemporànies de Nàpols.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=50+Kalo,+Piazza+Sannazaro+201,+Napoli" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Obrir Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Pressupost dia 3</div>
+        <div class="budget-row"><span class="paid">Sansevero (ja pagat)</span><span class="budget-amount paid">24€</span></div>
+        <div class="budget-row"><span>Cafè + cornetto</span><span class="budget-amount">~3€</span></div>
+        <div class="budget-row"><span>Mercat (picada)</span><span class="budget-amount">~5€</span></div>
+        <div class="budget-row"><span>Dinar (2 pax)</span><span class="budget-amount">~15€</span></div>
+        <div class="budget-row"><span>Gelat Mergellina</span><span class="budget-amount">~8€</span></div>
+        <div class="budget-row"><span>Sopar (2 pax)</span><span class="budget-amount">~20€</span></div>
+        <div class="budget-row"><span>Alibus aeroport</span><span class="budget-amount">10€</span></div>
+        <div class="budget-row total"><span>Total estimat</span><span>~61€</span></div>
+      </div>
+
+      <div class="bottom-pad"></div>
+    </div>
+
+    <!-- ══ PAGE: MENJAR ══ -->
+    <div class="page" id="page-food">
+      <div class="section">
+        <div class="section-label">Street food imprescindible</div>
+        <div class="food-grid">
+          <div class="food-item">
+            <span class="food-emoji">🍕</span>
+            <div class="food-name">Pizza fritta</div>
+            <div class="food-desc">Massa farcida de ricotta i cicoli, fregida al moment</div>
+            <div class="food-price">3–4€</div>
+          </div>
+          <div class="food-item">
+            <span class="food-emoji">🥐</span>
+            <div class="food-name">Sfogliatella riccia</div>
+            <div class="food-desc">Pasta de full cruixent, ricotta i canella. Calenta, obligatòria</div>
+            <div class="food-price">~2€</div>
+          </div>
+          <div class="food-item">
+            <span class="food-emoji">🍟</span>
+            <div class="food-name">Cuoppo di fritti</div>
+            <div class="food-desc">Con de calamar, crocchè, zucchine fregits. Menjar dret</div>
+            <div class="food-price">4–5€</div>
+          </div>
+          <div class="food-item">
+            <span class="food-emoji">🥔</span>
+            <div class="food-name">Crocchè di patate</div>
+            <div class="food-desc">Croqueta de patata amb provola i pebre. A tota friggitoria</div>
+            <div class="food-price">1–1,50€</div>
+          </div>
+          <div class="food-item">
+            <span class="food-emoji">🍋</span>
+            <div class="food-name">Granita di limone</div>
+            <div class="food-desc">Amb brioix. Chalet Ciro a Mergellina. Final del Lungomare</div>
+            <div class="food-price">3–4€</div>
+          </div>
+          <div class="food-item">
+            <span class="food-emoji">🧆</span>
+            <div class="food-name">Taralli</div>
+            <div class="food-desc">Galetes salades amb pebre i mandorles. Als mercats, a granel</div>
+            <div class="food-price">1–2€</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Tots els restaurants</div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">L'Antica Pizzeria da Michele</div>
+            <div class="place-price">5–7€</div>
+          </div>
+          <div class="place-desc">Via Cesare Sersale, 1 · Dies 1 i 3. La pizza més pura. Margherita o Marinara. Porta oberts des de 1870.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=L'Antica+Pizzeria+da+Michele,+Via+Cesare+Sersale+1,+Napoli" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Maps</a>
+        </div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">Trattoria da Nennella</div>
+            <div class="place-price">10–12€/p</div>
+          </div>
+          <div class="place-desc">Vico Lungo Teatro Nuovo, 103 · Dia 1 dinar. Paper d'estrassa, dialecte napolità, ragù.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Trattoria+da+Nennella,+Vico+Lungo+Teatro+Nuovo+103,+Napoli" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Maps</a>
+        </div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">Osteria La Chitarra</div>
+            <div class="place-price">12–15€/p</div>
+          </div>
+          <div class="place-desc">Rampe San Giovanni Maggiore, 1b · Dia 2 sopar. Pasta fatta in casa, ragù napoletano.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Osteria+La+Chitarra,+Rampe+San+Giovanni+Maggiore,+Napoli" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Maps</a>
+        </div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">Pizzeria Starita a Materdei</div>
+            <div class="place-price">5–8€</div>
+          </div>
+          <div class="place-desc">Via Materdei, 27–28 · Prop de l'allotjament. On va rodar Sophia Loren.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Pizzeria+Starita+a+Materdei,+Via+Materdei+27,+Napoli" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Maps</a>
+        </div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">Pizzeria Sorbillo</div>
+            <div class="place-price">5–8€</div>
+          </div>
+          <div class="place-desc">Via dei Tribunali, 32 · Dia 3 dinar. Nom mític. Cua possible.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=Pizzeria+Sorbillo,+Via+dei+Tribunali+32,+Napoli" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Maps</a>
+        </div>
+
+        <div class="place-card food">
+          <div class="place-card-header">
+            <div class="place-name">50 Kalò</div>
+            <div class="place-price">7€+</div>
+          </div>
+          <div class="place-desc">Piazza Sannazaro, 201b · Mergellina. Pizza contemporània d'excel·lència. Sopar Dia 3.</div>
+          <a class="maps-btn" href="https://maps.google.com/?q=50+Kalo,+Piazza+Sannazaro+201,+Napoli" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Maps</a>
+        </div>
+      </div>
+
+      <div class="bottom-pad"></div>
+    </div>
+
+    <!-- ══ PAGE: ENTRADES ══ -->
+    <div class="page" id="page-tickets">
+      <div class="section">
+        <div class="section-label">Entrades i reserves</div>
+
+        <div class="ticket">
+          <div class="ticket-header">
+            <div>
+              <div class="ticket-name">Pompeia · Pompei Express</div>
+              <div style="margin-top:4px;"><span class="ticket-badge paid">20€/persona · pagat</span></div>
+            </div>
+            <div>
+              <div class="ticket-time">09:00h</div>
+              <div class="ticket-date">Diumenge 26 abril</div>
+            </div>
+          </div>
+          <div class="ticket-divider"></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Codis d'accés (Oriol + Sofia):</div>
+          <div class="ticket-codes">
+            <span class="ticket-code">BCKF84UYAX</span>
+            <span class="ticket-code">W2NOG9W5BR</span>
+          </div>
+          <div style="margin-top:10px;">
+            <a class="maps-btn" href="https://maps.google.com/?q=Parco+Archeologico+di+Pompei" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Obrir Maps</a>
+          </div>
+        </div>
+
+        <div class="ticket">
+          <div class="ticket-header">
+            <div>
+              <div class="ticket-name">Herculà · Parco Ercolano</div>
+              <div style="margin-top:4px;"><span class="ticket-badge free">Gratuït · reservat</span></div>
+            </div>
+            <div>
+              <div class="ticket-time">13:30h</div>
+              <div class="ticket-date">Diumenge 26 abril</div>
+            </div>
+          </div>
+          <div class="ticket-divider"></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Codi de reserva:</div>
+          <div class="ticket-codes">
+            <span class="ticket-code">JX2YX4TB</span>
+          </div>
+          <div style="margin-top:10px;">
+            <a class="maps-btn" href="https://maps.google.com/?q=Parco+Archeologico+di+Ercolano" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Obrir Maps</a>
+          </div>
+        </div>
+
+        <div class="ticket">
+          <div class="ticket-header">
+            <div>
+              <div class="ticket-name">Cappella Sansevero</div>
+              <div style="margin-top:4px;"><span class="ticket-badge paid">12€/persona · pagat</span></div>
+            </div>
+            <div>
+              <div class="ticket-time">13:30h</div>
+              <div class="ticket-date">Dilluns 27 abril</div>
+            </div>
+          </div>
+          <div class="ticket-divider"></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Codis d'accés (Oriol + Sofia):</div>
+          <div class="ticket-codes">
+            <span class="ticket-code">SPSSW7J7XV8WQJ9V</span>
+            <span class="ticket-code">SPSS9W4WZVMNBGRM</span>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:var(--terracotta2);">⚠️ La reserva expira 15 minuts després de les 13:30h</div>
+          <div style="margin-top:10px;">
+            <a class="maps-btn" href="https://maps.google.com/?q=Cappella+Sansevero,+Via+Francesco+de+Sanctis+19,+Napoli" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Obrir Maps</a>
+          </div>
+        </div>
+
+        <div class="ticket">
+          <div class="ticket-header">
+            <div>
+              <div class="ticket-name">Vol anada · VY6500</div>
+              <div style="margin-top:4px;"><span class="ticket-badge confirmed">Confirmat</span></div>
+            </div>
+            <div>
+              <div class="ticket-time">07:20h</div>
+              <div class="ticket-date">Dissabte 25 abril</div>
+            </div>
+          </div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-codes">
+            <span class="ticket-code">BCN → NAP</span>
+            <span class="ticket-code">UGF6FV</span>
+          </div>
+        </div>
+
+        <div class="ticket">
+          <div class="ticket-header">
+            <div>
+              <div class="ticket-name">Vol tornada · VY6503</div>
+              <div style="margin-top:4px;"><span class="ticket-badge confirmed">Confirmat</span></div>
+            </div>
+            <div>
+              <div class="ticket-time">21:55h</div>
+              <div class="ticket-date">Dilluns 27 abril</div>
+            </div>
+          </div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-codes">
+            <span class="ticket-code">NAP → BCN</span>
+            <span class="ticket-code">UGF6FV</span>
+          </div>
+          <div style="margin-top:6px;font-size:11px;color:var(--muted);">Arriba a BCN a les 00:05h (+1 · dimarts 28)</div>
+        </div>
+      </div>
+
+      <div class="bottom-pad"></div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /app -->
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    event.target.classList.add('active');
+    document.querySelector('.content').scrollTop = 0;
+  }
+</script>
+</body>
+</html>
